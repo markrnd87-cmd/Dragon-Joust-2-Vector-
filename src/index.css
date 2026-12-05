@@ -1,0 +1,306 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Fredoka', system-ui, sans-serif;
+    --font-sans: 'Nunito', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+
+    --vec-bg: #131c31;
+    --vec-surface: #1e2a45;
+    --vec-surface-hi: #28385c;
+    --vec-well: #111829;
+    --vec-parchment: #fff7e6;
+    --vec-parchment-deep: #f4e4c1;
+    --vec-ink: #1a120b;
+    --vec-wood: #5c3a21;
+    --vec-gold: #f5b726;
+    --vec-gold-hi: #ffe37d;
+    --vec-ivory: #fef9ef;
+    --vec-muted: #a6b7d4;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--vec-bg);
+    color: var(--vec-ivory);
+    overflow: hidden;
+    user-select: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, .font-display, .font-cartoon {
+    font-family: var(--font-display);
+  }
+
+  .font-mono, .tabular-nums {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Illustrated Vector Storybook Typography */
+.font-cartoon {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  text-shadow: 0 2px 0 rgba(20, 12, 6, 0.72);
+}
+
+.vec-title-stroke {
+  font-family: var(--font-display);
+  font-weight: 700;
+  -webkit-text-stroke: 2px #2b180a;
+  paint-order: stroke fill;
+  text-shadow: 0 4px 0 #2b180a, 0 8px 18px rgba(0, 0, 0, 0.4);
+}
+
+/* Tactile Storybook Vector Chrome (PvZ / Angry Birds Quality) */
+.vec-bar {
+  background: linear-gradient(180deg, #2b3a5c 0%, #1d2945 100%);
+  border: 2.5px solid #131826;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -3px 0 rgba(8, 12, 22, 0.45),
+    0 5px 16px rgba(5, 8, 18, 0.45);
+}
+
+.vec-panel {
+  background: linear-gradient(180deg, #243354 0%, #1a2540 100%);
+  border: 2.5px solid #0e1424;
+  border-radius: 18px;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -3px 0 rgba(7, 10, 20, 0.45),
+    0 6px 0 rgba(9, 13, 24, 0.65),
+    0 12px 24px rgba(4, 7, 15, 0.42);
+}
+
+.vec-panel-warm {
+  background: linear-gradient(180deg, #fff9ec 0%, #f5e6c8 100%);
+  color: #2c1b0e;
+  border: 3px solid #4a2e16;
+  border-radius: 20px;
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -4px 0 rgba(168, 122, 66, 0.35),
+    0 6px 0 #341e0d,
+    0 14px 28px rgba(10, 8, 16, 0.38);
+}
+
+.vec-subpanel {
+  background: linear-gradient(180deg, #162038 0%, #121a2e 100%);
+  border: 2px solid #2e4066;
+  border-radius: 14px;
+  box-shadow: inset 0 2px 6px rgba(5, 8, 18, 0.5);
+}
+
+.vec-stage {
+  background: radial-gradient(circle at 50% 35%, #2b4570 0%, #15223d 70%, #0d1629 100%);
+  border: 2.5px solid #0e1424;
+  border-radius: 14px;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -3px 10px rgba(0, 0, 0, 0.42);
+}
+
+.vec-meter {
+  background: #0d1424;
+  border: 2px solid #2d3e63;
+  border-radius: 999px;
+  overflow: hidden;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.65);
+}
+
+.vec-input {
+  background-color: #11192e;
+  border: 2px solid #354973;
+  border-radius: 12px;
+  color: #fef9ef;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.vec-input:focus {
+  outline: none;
+  border-color: #fbbf24;
+  box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.25);
+}
+
+/* Juicy Tactile Vector Push-Buttons (Angry Birds / PvZ Feel) */
+.vec-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  border-radius: 14px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  border: 2.5px solid #1b120b;
+  transition: transform 110ms cubic-bezier(0.22, 1, 0.36, 1), filter 120ms ease, box-shadow 110ms ease;
+  text-shadow: 0 1.5px 0 rgba(18, 10, 4, 0.65);
+}
+
+.vec-btn:hover:not(:disabled) {
+  filter: brightness(1.07);
+  transform: translateY(-1px);
+}
+
+.vec-btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.28), 0 1px 0 #1b120b;
+}
+
+.vec-btn:focus-visible {
+  outline: 3px solid #fde047;
+  outline-offset: 2px;
+}
+
+.vec-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  filter: grayscale(0.5);
+  transform: none;
+}
+
+.vec-btn-gold {
+  background: linear-gradient(180deg, #ffd44d 0%, #f59e0b 65%, #d97706 100%);
+  color: #2b1504;
+  text-shadow: 0 1px 0 rgba(255, 248, 210, 0.72);
+  box-shadow:
+    inset 0 3px 0 rgba(255, 250, 214, 0.72),
+    inset 0 -2px 0 rgba(146, 64, 14, 0.45),
+    0 4px 0 #78350f;
+}
+
+.vec-btn-emerald {
+  background: linear-gradient(180deg, #4ade80 0%, #16a34a 68%, #15803d 100%);
+  color: #ffffff;
+  box-shadow:
+    inset 0 3px 0 rgba(220, 252, 231, 0.55),
+    inset 0 -2px 0 rgba(20, 83, 45, 0.5),
+    0 4px 0 #14532d;
+}
+
+.vec-btn-crimson {
+  background: linear-gradient(180deg, #fb7185 0%, #e11d48 65%, #be123c 100%);
+  color: #ffffff;
+  box-shadow:
+    inset 0 3px 0 rgba(255, 228, 230, 0.5),
+    inset 0 -2px 0 rgba(136, 19, 55, 0.5),
+    0 4px 0 #881337;
+}
+
+.vec-btn-sky {
+  background: linear-gradient(180deg, #60a5fa 0%, #2563eb 68%, #1d4ed8 100%);
+  color: #ffffff;
+  box-shadow:
+    inset 0 3px 0 rgba(219, 234, 254, 0.52),
+    inset 0 -2px 0 rgba(30, 58, 138, 0.5),
+    0 4px 0 #1e3a8a;
+}
+
+.vec-btn-violet {
+  background: linear-gradient(180deg, #c084fc 0%, #9333ea 68%, #7e22ce 100%);
+  color: #ffffff;
+  box-shadow:
+    inset 0 3px 0 rgba(243, 232, 255, 0.5),
+    inset 0 -2px 0 rgba(88, 28, 135, 0.5),
+    0 4px 0 #581c87;
+}
+
+.vec-btn-slate {
+  background: linear-gradient(180deg, #3b4f78 0%, #283757 70%, #1f2b47 100%);
+  color: #f8f4ea;
+  box-shadow:
+    inset 0 2.5px 0 rgba(255, 255, 255, 0.2),
+    inset 0 -2px 0 rgba(11, 17, 31, 0.5),
+    0 4px 0 #0e1526;
+}
+
+/* Smooth GPU-composited animations for SVG characters & scenery */
+@keyframes vec-float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes vec-bob-slow {
+  0%, 100% { transform: translateY(0px) rotate(-1deg); }
+  50% { transform: translateY(-5px) rotate(1.5deg); }
+}
+
+@keyframes vec-wing-beat {
+  0%, 100% { transform: rotate(-14deg) scaleY(1); }
+  50% { transform: rotate(16deg) scaleY(0.84); }
+}
+
+@keyframes vec-wing-beat-back {
+  0%, 100% { transform: rotate(-8deg) scaleY(0.96); }
+  50% { transform: rotate(12deg) scaleY(0.82); }
+}
+
+@keyframes vec-cloud-drift {
+  0% { transform: translateX(-12%); }
+  100% { transform: translateX(112%); }
+}
+
+@keyframes vec-shimmer {
+  0%, 100% { opacity: 0.72; transform: scale(0.96); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+
+.animate-vec-float {
+  animation: vec-float 2.6s ease-in-out infinite;
+}
+
+.animate-vec-bob {
+  animation: vec-bob-slow 3.2s ease-in-out infinite;
+}
+
+.animate-vec-shimmer {
+  animation: vec-shimmer 2.1s ease-in-out infinite;
+}
+
+.animate-vec-wing {
+  transform-box: fill-box;
+  transform-origin: 20% 85%;
+  animation: vec-wing-beat 0.65s ease-in-out infinite;
+}
+
+.animate-vec-wing-back {
+  transform-box: fill-box;
+  transform-origin: 20% 85%;
+  animation: vec-wing-beat-back 0.65s ease-in-out infinite 0.08s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-vec-float,
+  .animate-vec-bob,
+  .animate-vec-shimmer,
+  .animate-vec-wing,
+  .animate-vec-wing-back {
+    animation: none !important;
+  }
+}
+
+/* Custom sleek dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #101728;
+}
+::-webkit-scrollbar-thumb {
+  background: #354a75;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #4d68a1;
+}
