@@ -30,6 +30,10 @@ import {
   WeaponSlotId,
 } from '../types';
 import { getGemElementHex } from './vectorDragonCanvas';
+import {
+  getJrpgElementCssFilter,
+  selectJrpgDragonSprite,
+} from './jrpgSpriteEngine';
 
 function mixHex(hexA: string, hexB: string, t: number): string {
   const parse = (h: string) => {
@@ -182,6 +186,36 @@ export const VectorDragonSvg: React.FC<{
 }) => {
   const uid = useId().replace(/:/g, '');
   const bodySpec = BODY_CATALOG[dragon.body];
+  const w = width ?? size;
+  const h = height ?? size;
+
+  // In live browser UI (Title Screen, Lair, Breeding, World Map), render the Post-SNES JRPG sprite
+  if (typeof window !== 'undefined') {
+    const sel = selectJrpgDragonSprite(dragon, loadout);
+    const cssFilter = sel.needsElementShader
+      ? getJrpgElementCssFilter(
+          sel.hasBuiltInRider ? 'X-C01' : dragon.body,
+          dragon.color
+        )
+      : undefined;
+    const isGhost = dragon.color === 'Y-R04';
+    return (
+      <img
+        src={sel.src}
+        alt={`${bodySpec.name} Dragon`}
+        width={w}
+        height={h}
+        draggable={false}
+        className={`object-contain select-none ${className}`}
+        style={{
+          transform: flipX ? 'scaleX(-1)' : undefined,
+          filter: cssFilter,
+          opacity: isGhost ? 0.86 : undefined,
+        }}
+      />
+    );
+  }
+
   const pal = resolveSvgDragonPalette(dragon.color, dragon.secondaryColor);
   const isNoble = bodySpec.isNoble;
   const isDrake = dragon.body === 'X-C01';
@@ -201,9 +235,6 @@ export const VectorDragonSvg: React.FC<{
   const isSpiked = dragon.propulsion === 'W-W03' || isDemon;
   const isGhost = dragon.color === 'Y-R04';
   const isHeavyMaw = dragon.head === 'Z-03';
-
-  const w = width ?? size;
-  const h = height ?? size;
 
   // Common torso path (species-specific modern arcade silhouette)
   const commonTorsoD = isRampant

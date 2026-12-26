@@ -17,6 +17,7 @@ import {
   MonsterEntity,
   RiderLoadout,
 } from '../types';
+import { getJrpgDragonDrawable } from './jrpgSpriteEngine';
 
 // ============================================================================
 // 1. SNAKE.IO PATH-FOLLOWING SERPENTINE KINEMATICS (PURE & UNIT-TESTABLE)
@@ -2397,7 +2398,222 @@ export function drawModularDragonAndRider(params: {
     ctx.globalAlpha = 0.86 + Math.sin(animTime * 6) * 0.08;
   }
 
-  if (bodySpec.isNoble) {
+  const jrpgResolved = getJrpgDragonDrawable(dragon, loadout, hitFlash);
+  if (jrpgResolved) {
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+
+    if (bodySpec.isNoble) {
+      // A. WINGLESS NOBLE DRAGON — POST-SNES JRPG SPRITE + ELEMENTAL PROPULSION WAKE
+      const worldSpacing = BASE_NOBLE_SEGMENT_SPACING * DRAGON_RIG_BASE_PIXEL_SCALE * scale;
+      const spine = serpentineHistory
+        ? sampleSerpentineSpine(
+            serpentineHistory,
+            x,
+            y,
+            pitchAngle,
+            worldSpacing,
+            NOBLE_SPINE_JOINT_COUNT,
+            animTime,
+            2.2 * scale
+          )
+        : sampleSerpentineSpine(
+            createSerpentineHistory(x, y, pitchAngle, worldSpacing, NOBLE_SPINE_JOINT_COUNT),
+            x,
+            y,
+            pitchAngle,
+            worldSpacing,
+            NOBLE_SPINE_JOINT_COUNT,
+            animTime,
+            2.2 * scale
+          );
+
+      // Keep Axis-W elemental propulsion wake trailing behind the serpent
+      drawNoblePropulsionWake(ctx, dragon, pal, spine, scale, animTime, hitFlash);
+
+      const swimPulse = Math.sin(animTime * 6.5);
+      const drawSize = 156 * scale;
+      const centerAnchorX = x - Math.cos(pitchAngle) * 28 * scale;
+      const centerAnchorY = y - Math.sin(pitchAngle) * 28 * scale;
+
+      ctx.save();
+      ctx.translate(centerAnchorX, centerAnchorY);
+      ctx.rotate(pitchAngle);
+      if (Math.cos(pitchAngle) < -0.15) {
+        ctx.scale(1, -1);
+      }
+      ctx.scale(
+        squashX * (1 + swimPulse * 0.032),
+        squashY * (1 - swimPulse * 0.032)
+      );
+      ctx.drawImage(
+        jrpgResolved.drawable,
+        -drawSize * 0.5,
+        -drawSize * 0.5,
+        drawSize,
+        drawSize
+      );
+
+      // Breath charge glow right at Noble dragon's open jaws
+      if (jawGlowProgress > 0.05 && !hitFlash) {
+        const glowR = (8 + jawGlowProgress * 12) * scale;
+        const gx = drawSize * 0.34;
+        const gy = -drawSize * 0.06;
+        const gGrad = ctx.createRadialGradient(gx, gy, 1, gx, gy, glowR);
+        gGrad.addColorStop(0, '#ffffff');
+        gGrad.addColorStop(0.5, pal.lit);
+        gGrad.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.fillStyle = gGrad;
+        ctx.beginPath();
+        ctx.arc(gx, gy, glowR, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      // Mounted Rider nestled cleanly inside Noble serpent's local transform so dives stay locked
+      if (loadout) {
+        ctx.save();
+        ctx.translate(14 * scale, -18 * scale);
+        ctx.scale(scale * 0.62, scale * 0.62);
+        drawVectorRider(
+          ctx,
+          loadout,
+          animTime,
+          hitFlash,
+          weaponSpinAngle,
+          weaponThrownOutOfHand
+        );
+        ctx.restore();
+      }
+      ctx.restore();
+    } else {
+      // B. COMMON WINGED DRAGON — POST-SNES JRPG SPRITE WITH DYNAMIC WING-BEAT & COMBAT VFX
+      const isDrake = dragon.body === 'X-C01';
+      const isWyvern = dragon.body === 'X-C03';
+      const isRampant = dragon.body === 'X-C04';
+
+      const flapSin = Math.sin(flapPhase);
+      const crouchY = isCrouching ? 5.5 : 0;
+      const flapBobY = -flapSin * 3.8;
+      const beatSx = 1 + flapSin * 0.042;
+      const beatSy = 1 - flapSin * 0.052;
+      const lungeX =
+        isRampant && clawSlashPhase > 0
+          ? Math.sin(clawSlashPhase * Math.PI) * 10
+          : isWyvern && stingerStrikePhase > 0
+          ? -Math.sin(stingerStrikePhase * Math.PI) * 8
+          : 0;
+
+      const drawSize =
+        (isRampant ? 156 : jrpgResolved.hasBuiltInRider ? 154 : 146) * scale;
+      const offsetY = (jrpgResolved.hasBuiltInRider ? -8 : -4) * scale;
+
+      ctx.save();
+      ctx.translate(x + lungeX * facing * scale, y + (flapBobY + crouchY * 0.45) * scale);
+      ctx.scale(facing * squashX * beatSx, squashY * beatSy);
+      ctx.rotate(Math.max(-0.34, Math.min(0.34, pitchAngle * 0.36 * facing)));
+
+      ctx.drawImage(
+        jrpgResolved.drawable,
+        -drawSize * 0.5,
+        -drawSize * 0.5 + offsetY,
+        drawSize,
+        drawSize
+      );
+
+      // Breath charge glow right at dragon's open jaws
+      if (jawGlowProgress > 0.05 && !hitFlash) {
+        const glowR = (9 + jawGlowProgress * 13) * scale;
+        const gx = (isRampant ? 38 : 46) * scale;
+        const gy = (isRampant ? -30 : -16) * scale + offsetY;
+        const gGrad = ctx.createRadialGradient(gx, gy, 1, gx, gy, glowR);
+        gGrad.addColorStop(0, '#ffffff');
+        gGrad.addColorStop(0.5, pal.lit);
+        gGrad.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.fillStyle = gGrad;
+        ctx.beginPath();
+        ctx.arc(gx, gy, glowR, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Rampant active front claw slash crescent wave
+      if (isRampant && clawSlashPhase > 0.05 && !hitFlash) {
+        ctx.save();
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 4.5 * scale;
+        ctx.beginPath();
+        ctx.arc(42 * scale, -8 * scale, 26 * scale, -1.05, 0.92);
+        ctx.stroke();
+        ctx.strokeStyle = '#fef08a';
+        ctx.lineWidth = 2.6 * scale;
+        ctx.beginPath();
+        ctx.arc(45 * scale, -8 * scale, 31 * scale, -0.88, 0.78);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Wyvern active neon-lime venom stinger lash crescent
+      if (isWyvern && stingerStrikePhase > 0.05 && !hitFlash) {
+        ctx.save();
+        ctx.strokeStyle = '#8eff1a';
+        ctx.lineWidth = 4.2 * scale;
+        ctx.beginPath();
+        ctx.arc(-58 * scale, -10 * scale, 22 * scale, Math.PI * 0.52, Math.PI * 1.48);
+        ctx.stroke();
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 2 * scale;
+        ctx.beginPath();
+        ctx.arc(-60 * scale, -10 * scale, 18 * scale, Math.PI * 0.6, Math.PI * 1.4);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Mounted Rider overlay when sprite doesn't already include the bespoke FFT Dragon Knight
+      if (loadout && !jrpgResolved.hasBuiltInRider) {
+        const saddleX = isRampant ? -4 : isDrake ? 2 : isWyvern ? 4 : 4;
+        const saddleY = isRampant ? -30 : isDrake ? -18 : isWyvern ? -15 : -20;
+        ctx.save();
+        ctx.translate(saddleX * scale, saddleY * scale + offsetY * 0.5);
+        ctx.scale(scale * 0.62, scale * 0.62);
+        drawVectorRider(
+          ctx,
+          loadout,
+          animTime,
+          hitFlash,
+          weaponSpinAngle,
+          weaponThrownOutOfHand
+        );
+        ctx.restore();
+      } else if (
+        loadout &&
+        jrpgResolved.hasBuiltInRider &&
+        !hitFlash &&
+        (loadout.equippedCrownId ||
+          loadout.helmet === 'H-REG-02' ||
+          loadout.helmet === 'H-REG-03')
+      ) {
+        // Sovereign Crown emblem above the bespoke mounted Dragon Knight's helm
+        const isHighCrown = loadout.helmet === 'H-REG-03';
+        ctx.save();
+        ctx.translate(10 * scale, -44 * scale + offsetY);
+        ctx.fillStyle = isHighCrown ? '#38bdf8' : '#facc15';
+        ctx.strokeStyle = '#3b1806';
+        ctx.lineWidth = 1.8 * scale;
+        ctx.beginPath();
+        ctx.moveTo(-7 * scale, 3 * scale);
+        ctx.lineTo(-8 * scale, -5 * scale);
+        ctx.lineTo(-3 * scale, -1 * scale);
+        ctx.lineTo(0, -8 * scale);
+        ctx.lineTo(3 * scale, -1 * scale);
+        ctx.lineTo(8 * scale, -5 * scale);
+        ctx.lineTo(7 * scale, 3 * scale);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      ctx.restore();
+    }
+  } else if (bodySpec.isNoble) {
     // ------------------------------------------------------------------------
     // A. WINGLESS NOBLE LOOP DRAGON — SLEEK CONTINUOUS TAPERED RIBBON SILHOUETTE
     // ------------------------------------------------------------------------

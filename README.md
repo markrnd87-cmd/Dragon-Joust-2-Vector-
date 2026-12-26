@@ -1,8 +1,8 @@
 # Dragon Joust 2 : Vector
 
-> **High-DPI vector aerial dragon-jousting, 4-axis Mendelian dragon genetics, biological stomach-cargo logistics, side-scrolling egg heists, and dynastic hex-map warfare.**
+> **Post-SNES 32-bit JRPG aerial dragon-jousting, 4-axis Mendelian dragon genetics, biological stomach-cargo logistics, side-scrolling egg heists, and dynastic hex-map warfare.**
 
-**Dragon Joust 2 : Vector** reimagines Dragon Joust as a crisp, bold **modern arcade vector** & `.svg` strategy-action game with razor-sharp geometric silhouettes, hard-edge two-tone cel shading, high-contrast dark-coat rim lighting, and punchy arena readability. Every dragon, mounted knight, monster, egg, resource, settlement, and biome renders through handcrafted scalable `.svg` sprites (`src/game/vectorArt/VectorSprites.tsx`) and 2× high-DPI smooth Canvas 2D vector art (`vectorDragonCanvas.ts` and `vectorArenaEffects.ts`), while preserving 100% of the deep RPG world-building, genetics, and dynastic warfare systems.
+**Dragon Joust 2 : Vector** pairs **Post-SNES 32-bit Japanese RPG** hand-inked character art (*Chrono Trigger*, *Final Fantasy Tactics*, *King God Castle* aesthetic: dark sepia-indigo ink outlines, warm painterly cel-shading, expressive heroic proportions) with a 2× high-DPI 60fps HTML5 Canvas 2D combat engine (`jrpgSpriteEngine.ts`, `vectorDragonCanvas.ts`, and `vectorArenaEffects.ts`) and scalable UI sprite library (`VectorSprites.tsx`), while preserving 100% of the deep RPG world-building, genetics, and dynastic warfare systems.
 
 ---
 
@@ -16,7 +16,7 @@
 - [Biome Environments & Planar Escalation](#biome-environments--planar-escalation)
 - [Strategic Hex World & 3-Tab Lair Command](#strategic-hex-world--3-tab-lair-command)
 - [Arena Controls](#arena-controls)
-- [SVG Sprite Catalog & Visual Reference (129 Sprites)](#svg-sprite-catalog--visual-reference-129-sprites)
+- [Sprite Catalog & Visual Reference (Post-SNES JRPG + Vector)](#sprite-catalog--visual-reference-post-snes-jrpg--vector)
 - [Project Architecture](#project-architecture)
 - [Getting Started & Scripts](#getting-started--scripts)
 - [Automated Test Suite](#automated-test-suite)
@@ -26,10 +26,10 @@
 
 ## Core Features
 
-- **Modern Arcade Vector & `.svg` Visual Engine:**
-  - Crisp geometric silhouettes, two-tone hard-edge cel shading, bold comic-arcade ink contours, high-contrast rim-light highlights for dark coats (`Dark`, `Star Void`, `Demon`, `Ghost`), multi-layered wings, and GPU-composited animations across all UI panels and 60fps 2× high-DPI Canvas 2D stages.
-  - Distinct visual identities across all 8 dragon bodies (sculpted Common winged silhouettes + continuous tapered Noble serpentine ribbons with stylized propulsion wakes), all 14 element coats, all 4 head geometries, and full mounted rider gear (4 armors, 7 helmets/crowns, 4 right-hand weapons, and 4 left-hand relics).
-  - Warm parchment & gold-crested tactile UI (`.vec-*` design system) with zero pixelation or raster blur at any screen resolution.
+- **Post-SNES JRPG Art Overhaul & Real-Time Element Shader Engine:**
+  - Transparent hand-inked 32-bit JRPG sprites (`public/sprites/jrpg/`) covering all **8 Dragon Body Chassis** (`X-C01`–`X-C04`, `X-N01`–`X-N04`), all **14 Elemental Dragon Coats** (`Y-C01`–`Y-P02`), and the **Mounted *FFT*-Style Dragon Knight + 4 Metallurgy Tiers** (`MAT-01`–`MAT-04`).
+  - Real-time Canvas 2D offscreen shader & hit-flash cache (`src/game/vectorArt/jrpgSpriteEngine.ts`) applies scale-preserving elemental palettes across any Body × Element combination at 60fps without muddying hand-inked outlines or metallic rider armor.
+  - Dynamic flight squash-and-stretch, wing-beat bobbing, elemental propulsion wakes for Noble dragons, and crisp vector breath/relic/combat VFX layered seamlessly over the painted sprites.
 - **Real-Time Aerial Jousting Arena (`2400×1360` 2× High-DPI Vector Canvas):**
   - **Dual Flight Kinematics:** Classic **Flap-and-Glide** physics for Common winged dragons (`X-C01`–`X-C04`) and **360° Serpentine Loop** path-following (Snake.io-style 14-joint continuous tapered dragon ribbon with pitch-aligned saddle riders) for wingless Noble dragons (`X-N01`–`X-N04`).
   - **Species-Specific Anatomy & Signature Attacks:**
@@ -138,43 +138,43 @@ The **World Hex Map (`WorldHexMap.tsx` + `WorldHexCanvas.tsx`)** renders an illu
 
 ---
 
-## SVG Sprite Catalog & Visual Reference (129 Sprites)
+## Sprite Catalog & Visual Reference (Post-SNES JRPG + Vector)
 
-All **129 `.svg` sprites** below are generated directly from `src/game/vectorArt/VectorSprites.tsx` into [`docs/sprites/`](docs/sprites/) via `src/game/vectorArt/exportVectorSprites.tsx`. Run `npm run export:sprites` anytime to regenerate the entire catalog after editing vector components.
+The **Dragon Bodies, Elemental Coats, and Mounted Dragon Knight** sprites below (`docs/sprites/*.png`, Milestone 1) are rendered in the **Post-SNES 32-bit JRPG** style (*Chrono Trigger* / *Final Fantasy Tactics* / *King God Castle*) and served at runtime from `public/sprites/jrpg/`. Remaining reference categories (`docs/sprites/*.svg`) are generated from `src/game/vectorArt/VectorSprites.tsx` via `npm run export:sprites` and are queued for upcoming JRPG art waves.
 
 ### 1. Axis X — Common Winged Dragon Bodies (`X-C01`–`X-C04`)
 
 | Preview | ID & Name | Legs & Stance | Wing Archetype | Signature Combat Trait |
 |---|---|---|---|---|
-| ![X-C01 Drake](docs/sprites/body-X-C01.svg) | `X-C01` **Drake** | **2 thick hind legs** (stocky bipedal) | `ARMORED_PINION` | Heavy knockback resistance; dive-smashes cracked ledges. |
-| ![X-C02 Dragon](docs/sprites/body-X-C02.svg) | `X-C02` **Dragon** | **4 grounded legs** (classic quadruped) | `ROYAL_BROAD_BAT` | Balanced all-rounder with clean climb-to-dive recovery. |
-| ![X-C03 Wyvern](docs/sprites/body-X-C03.svg) | `X-C03` **Wyvern** | **2 hind legs** + **long barbed stinger tail** | `SWEPT_WING_ARM` | Highest Common agility & hex range; auto-lashes enemies behind with its venomous tail stinger. |
-| ![X-C04 Rampant](docs/sprites/body-X-C04.svg) | `X-C04` **Rampant** | **Rearing upright on 2 hind legs** + raised foreclaws | `HERALDIC_MANTLE` | Elevated posture; auto-rakes opponents ahead with a front-leg claw slash. |
+| ![X-C01 Drake](docs/sprites/body-X-C01.png) | `X-C01` **Drake** | **2 thick hind legs** (stocky bipedal) | `ARMORED_PINION` | Heavy knockback resistance; dive-smashes cracked ledges. |
+| ![X-C02 Dragon](docs/sprites/body-X-C02.png) | `X-C02` **Dragon** | **4 grounded legs** (classic quadruped) | `ROYAL_BROAD_BAT` | Balanced all-rounder with clean climb-to-dive recovery. |
+| ![X-C03 Wyvern](docs/sprites/body-X-C03.png) | `X-C03` **Wyvern** | **2 hind legs** + **long barbed stinger tail** | `SWEPT_WING_ARM` | Highest Common agility & hex range; auto-lashes enemies behind with its venomous tail stinger. |
+| ![X-C04 Rampant](docs/sprites/body-X-C04.png) | `X-C04` **Rampant** | **Rearing upright on 2 hind legs** + raised foreclaws | `HERALDIC_MANTLE` | Elevated posture; auto-rakes opponents ahead with a front-leg claw slash. |
 
 ### 2. Axis X — Wingless Noble Serpentine Dragon Bodies (`X-N01`–`X-N04`)
 
 | `X-N01` East (Asian Lung) | `X-N02` South (Sea Dragon) | `X-N03` West (Feathered Serpent) | `X-N04` North (Thick Linnorm) |
 |---|---|---|---|
-| ![X-N01 East Lung](docs/sprites/body-X-N01.svg) | ![X-N02 South Sea Dragon](docs/sprites/body-X-N02.svg) | ![X-N03 West Feathered Serpent](docs/sprites/body-X-N03.svg) | ![X-N04 North Thick Linnorm](docs/sprites/body-X-N04.svg) |
+| ![X-N01 East Lung](docs/sprites/body-X-N01.png) | ![X-N02 South Sea Dragon](docs/sprites/body-X-N02.png) | ![X-N03 West Feathered Serpent](docs/sprites/body-X-N03.png) | ![X-N04 North Thick Linnorm](docs/sprites/body-X-N04.png) |
 | Tightest 360° loop turn radius · whiskers, mane tufts & 4 clawed legs | Low dive drag · dorsal sail-fin webbing, paddle flippers & crescent tail fluke | Highest loop top speed · Quetzalcoatl feather-fan collar & geometric tail plume | Heaviest Noble hauler · thick armored scutes, heavy forelegs & tail-axe blade |
 
 ### 3. Axis Y — All 14 Dragon Element, Material & Planar Lineages (`Y-C01`–`Y-P02`)
 
 | Common Tier (`Y-C01`–`Y-C04`) | | | |
 |---|---|---|---|
-| ![Y-C01 Fire](docs/sprites/color-Y-C01.svg)<br>`Y-C01` **Fire** *(Crimson)* | ![Y-C02 Ice](docs/sprites/color-Y-C02.svg)<br>`Y-C02` **Ice** *(Glacier Cyan)* | ![Y-C03 Lightning](docs/sprites/color-Y-C03.svg)<br>`Y-C03` **Lightning** *(Storm Gold/Blue)* | ![Y-C04 Acid](docs/sprites/color-Y-C04.svg)<br>`Y-C04` **Acid** *(Blight Lime)* |
+| ![Y-C01 Fire](docs/sprites/color-Y-C01.png)<br>`Y-C01` **Fire** *(Crimson)* | ![Y-C02 Ice](docs/sprites/color-Y-C02.png)<br>`Y-C02` **Ice** *(Glacier Cyan)* | ![Y-C03 Lightning](docs/sprites/color-Y-C03.png)<br>`Y-C03` **Lightning** *(Storm Gold/Blue)* | ![Y-C04 Acid](docs/sprites/color-Y-C04.png)<br>`Y-C04` **Acid** *(Blight Lime)* |
 
 | Rare Tier (`Y-R01`–`Y-R04`) | | | |
 |---|---|---|---|
-| ![Y-R01 Holy](docs/sprites/color-Y-R01.svg)<br>`Y-R01` **Holy** *(Sun-Gold)* | ![Y-R02 Dark](docs/sprites/color-Y-R02.svg)<br>`Y-R02` **Dark** *(Umbral Pitch)* | ![Y-R03 Arcane](docs/sprites/color-Y-R03.svg)<br>`Y-R03` **Arcane** *(Aether Magenta)* | ![Y-R04 Ghost](docs/sprites/color-Y-R04.svg)<br>`Y-R04` **Ghost** *(Spectral Mint)* |
+| ![Y-R01 Holy](docs/sprites/color-Y-R01.png)<br>`Y-R01` **Holy** *(Sun-Gold)* | ![Y-R02 Dark](docs/sprites/color-Y-R02.png)<br>`Y-R02` **Dark** *(Umbral Pitch)* | ![Y-R03 Arcane](docs/sprites/color-Y-R03.png)<br>`Y-R03` **Arcane** *(Aether Magenta)* | ![Y-R04 Ghost](docs/sprites/color-Y-R04.png)<br>`Y-R04` **Ghost** *(Spectral Mint)* |
 
 | Mythic Tier (`Y-M01`–`Y-M04`) | | | |
 |---|---|---|---|
-| ![Y-M01 Skeleton](docs/sprites/color-Y-M01.svg)<br>`Y-M01` **Skeleton** *(Bone Ribs)* | ![Y-M02 Star Void](docs/sprites/color-Y-M02.svg)<br>`Y-M02` **Star Void** *(Cosmic Starfield)* | ![Y-M03 Metal](docs/sprites/color-Y-M03.svg)<br>`Y-M03` **Metal** *(Chrome-Steel)* | ![Y-M04 Dual-Element](docs/sprites/color-Y-M04.svg)<br>`Y-M04` **Dual-Element** *(Tiger Stripe)* |
+| ![Y-M01 Skeleton](docs/sprites/color-Y-M01.png)<br>`Y-M01` **Skeleton** *(Bone Ribs)* | ![Y-M02 Star Void](docs/sprites/color-Y-M02.png)<br>`Y-M02` **Star Void** *(Cosmic Starfield)* | ![Y-M03 Metal](docs/sprites/color-Y-M03.png)<br>`Y-M03` **Metal** *(Chrome-Steel)* | ![Y-M04 Dual-Element](docs/sprites/color-Y-M04.png)<br>`Y-M04` **Dual-Element** *(Tiger Stripe)* |
 
 | Planar Tier (`Y-P01`–`Y-P02`) | |
 |---|---|
-| ![Y-P01 Angel](docs/sprites/color-Y-P01.svg)<br>`Y-P01` **Angel** *(Alabaster + Celestial Halo)* | ![Y-P02 Demon](docs/sprites/color-Y-P02.svg)<br>`Y-P02` **Demon** *(Obsidian Magma Cracks)* |
+| ![Y-P01 Angel](docs/sprites/color-Y-P01.png)<br>`Y-P01` **Angel** *(Alabaster + Celestial Halo)* | ![Y-P02 Demon](docs/sprites/color-Y-P02.png)<br>`Y-P02` **Demon** *(Obsidian Magma Cracks)* |
 
 ### 4. Axis Z — Dragon Heads & Breath Shapes (`Z-01`–`Z-04`)
 
@@ -200,7 +200,7 @@ All **129 `.svg` sprites** below are generated directly from `src/game/vectorArt
 
 | Mounted Rider + Weapon Previews | | | |
 |---|---|---|---|
-| ![Rider WP-01](docs/sprites/rider-weapon-WP-01.svg)<br>Mounted `WP-01` | ![Rider WP-02](docs/sprites/rider-weapon-WP-02.svg)<br>Mounted `WP-02` | ![Rider WP-03](docs/sprites/rider-weapon-WP-03.svg)<br>Mounted `WP-03` | ![Rider WP-04](docs/sprites/rider-weapon-WP-04.svg)<br>Mounted `WP-04` |
+| ![Rider WP-01](docs/sprites/rider-weapon-WP-01.png)<br>Mounted `WP-01` | ![Rider WP-02](docs/sprites/rider-weapon-WP-02.svg)<br>Mounted `WP-02` | ![Rider WP-03](docs/sprites/rider-weapon-WP-03.svg)<br>Mounted `WP-03` | ![Rider WP-04](docs/sprites/rider-weapon-WP-04.svg)<br>Mounted `WP-04` |
 
 | Left-Hand Elemental Relics (`LH-01`–`LH-04`) | | | |
 |---|---|---|---|
@@ -208,7 +208,7 @@ All **129 `.svg` sprites** below are generated directly from `src/game/vectorArt
 
 | Mounted Rider Metallurgy Tiers (`MAT-01`–`MAT-04`) | | | |
 |---|---|---|---|
-| ![MAT-01 Bronze](docs/sprites/rider-material-MAT-01.svg)<br>`MAT-01` **Bronze** | ![MAT-02 Silver](docs/sprites/rider-material-MAT-02.svg)<br>`MAT-02` **Silver** | ![MAT-03 Gold + Crown](docs/sprites/rider-material-MAT-03.svg)<br>`MAT-03` **Gold + Crown** | ![MAT-04 Dragon Bone](docs/sprites/rider-material-MAT-04.svg)<br>`MAT-04` **Dragon Bone** |
+| ![MAT-01 Bronze](docs/sprites/rider-material-MAT-01.png)<br>`MAT-01` **Bronze** | ![MAT-02 Silver](docs/sprites/rider-material-MAT-02.png)<br>`MAT-02` **Silver** | ![MAT-03 Gold + Crown](docs/sprites/rider-material-MAT-03.png)<br>`MAT-03` **Gold + Crown** | ![MAT-04 Dragon Bone](docs/sprites/rider-material-MAT-04.png)<br>`MAT-04` **Dragon Bone** |
 
 ### 7. All 16 Wingman Monsters & Biome Bosses (`M-T01`–`M-T08`, `M-B01`–`M-B08`)
 
@@ -265,7 +265,8 @@ All **129 `.svg` sprites** below are generated directly from `src/game/vectorArt
 ## Project Architecture
 
 ```text
-├── docs/sprites/                           # 129 standalone .svg sprites exported for README visual reference
+├── docs/sprites/                           # Post-SNES JRPG (.png) + standalone .svg sprites for README visual reference
+├── public/sprites/jrpg/                    # 27 transparent Post-SNES JRPG runtime sprites (8 bodies, 14 elements, knight + 4 tiers)
 ├── index.html                              # HTML entry point & Google Fonts (Fredoka, Nunito, JetBrains Mono)
 ├── metadata.json                           # App title & description metadata
 ├── package.json                            # Scripts & dependencies (React 19, Vite 8, Tailwind CSS 4)
@@ -273,11 +274,11 @@ All **129 `.svg` sprites** below are generated directly from `src/game/vectorArt
 │   ├── App.tsx                             # Top-level game state machine (Title, Campaign, Infinite, Lair, Lab, Arena)
 │   ├── index.css                           # Illustrated vector UI design system (.vec-*) & SVG keyframe animations
 │   ├── components/
-│   │   ├── TitleScreen.tsx                 # Full-bleed illustrated SVG title panorama & mode launcher
+│   │   ├── TitleScreen.tsx                 # Full-bleed illustrated title panorama & mode launcher
 │   │   ├── WorldHexMap.tsx                 # Multi-plane strategic hex UI, range controls & warm parchment dock
 │   │   ├── WorldHexCanvas.tsx              # 2x high-DPI smooth vector hex map canvas & flying dragon animations
-│   │   ├── LairDashboard.tsx               # 3-Tab Lair & Dynasty Command with .svg sprites & breeding odds
-│   │   ├── JoustArena.tsx                  # 2x high-DPI 60fps vector aerial jousting, Egg Escape & Infinite Dragons
+│   │   ├── LairDashboard.tsx               # 3-Tab Lair & Dynasty Command with JRPG/vector sprites & breeding odds
+│   │   ├── JoustArena.tsx                  # 2x high-DPI 60fps aerial jousting, Egg Escape & Infinite Dragons
 │   │   └── MatrixInspector.tsx             # Live 4-Axis Dragon Lab & physics configurator
 │   └── game/
 │       ├── types.ts                        # Domain types (Dragons, Riders, Settlements, Crowns, Cargo, WorldState)
@@ -294,10 +295,11 @@ All **129 `.svg` sprites** below are generated directly from `src/game/vectorArt
 │       ├── infiniteDragons.ts              # Infinite Dragons random 4-axis generator & rotating 4-wave stage loop
 │       ├── rules.test.ts                   # Automated unit tests for RPG invariants & vector engine kinematics
 │       └── vectorArt/
-│           ├── VectorSprites.tsx           # Reusable React .svg sprite components for all game entities
-│           ├── vectorDragonCanvas.ts       # High-DPI Canvas 2D vector dragon, rider & monster renderer + kinematics
+│           ├── jrpgSpriteEngine.ts         # Post-SNES JRPG sprite asset registry, offscreen element shader & hit-flash cache
+│           ├── VectorSprites.tsx           # Reusable React JRPG / .svg sprite components for all game entities
+│           ├── vectorDragonCanvas.ts       # High-DPI Canvas 2D JRPG + vector dragon, rider & monster renderer + kinematics
 │           ├── vectorArenaEffects.ts       # Combat hitbox math, elemental affinities & vector arena FX renderers
-│           └── exportVectorSprites.tsx     # CLI exporter generating all 129 standalone .svg files in docs/sprites/
+│           └── exportVectorSprites.tsx     # CLI exporter generating standalone .svg files in docs/sprites/
 ```
 
 ---
@@ -323,7 +325,7 @@ npm install
 | `npm run build` | Builds the production bundle into `dist/`. |
 | `npm run lint` | Runs strict TypeScript type-checking (`tsc --noEmit`). |
 | `npm test` | Executes the automated RPG invariant & vector engine unit test suite (`tsx --test src/game/rules.test.ts`). |
-| `npm run export:sprites` | Re-exports all 129 standalone `.svg` sprites from `VectorSprites.tsx` into `docs/sprites/`. |
+| `npm run export:sprites` | Re-exports standalone `.svg` sprites from `VectorSprites.tsx` into `docs/sprites/`. |
 
 ---
 
@@ -340,6 +342,6 @@ The test suite (`src/game/rules.test.ts`) verifies all core RPG invariants and v
 ## Tech Stack & License
 
 - **Frontend:** React 19, TypeScript, Vite 8, Tailwind CSS 4, Lucide Icons, Motion
-- **Graphics:** Custom React `.svg` Sprite Library + 2× High-DPI HTML5 Canvas 2D Vector Engine
+- **Graphics:** Post-SNES 32-bit JRPG Hand-Inked Sprites + Offscreen Canvas 2D Element Shader + React `.svg` Sprite Library
 - **Audio:** Procedural Web Audio API Synthesizer (`SoundEngine`)
 - **License:** [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0)
