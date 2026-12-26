@@ -2608,16 +2608,17 @@ export const JoustArena: React.FC<JoustArenaProps> = ({
               ed.stingerStrikeTimer > 0 ? 1 - ed.stingerStrikeTimer / 0.36 : 0,
           });
 
-          // Crisp overhead HP bar for enemy dragon
+          // Crisp overhead HP bar for enemy dragon (cleared above wings & rider crest)
           const hpRatio = Math.max(0, ed.hp / Math.max(1, ed.maxHp));
           const barW = 72;
+          const barOffsetY = Math.round(Math.max(60, 72 * calculateDragonScale(ed.entity.level)));
           ctx.fillStyle = '#18122b';
           ctx.beginPath();
-          ctx.roundRect(ed.x - barW / 2 - 2, ed.y - 54, barW + 4, 11, 5);
+          ctx.roundRect(ed.x - barW / 2 - 2, ed.y - barOffsetY, barW + 4, 11, 5);
           ctx.fill();
           ctx.fillStyle = '#ef4444';
           ctx.beginPath();
-          ctx.roundRect(ed.x - barW / 2, ed.y - 52, barW * hpRatio, 7, 3);
+          ctx.roundRect(ed.x - barW / 2, ed.y - barOffsetY + 2, barW * hpRatio, 7, 3);
           ctx.fill();
         }
 

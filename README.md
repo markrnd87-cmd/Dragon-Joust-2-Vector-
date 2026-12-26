@@ -2,7 +2,7 @@
 
 > **High-DPI vector aerial dragon-jousting, 4-axis Mendelian dragon genetics, biological stomach-cargo logistics, side-scrolling egg heists, and dynastic hex-map warfare.**
 
-**Dragon Joust 2 : Vector** reimagines Dragon Joust as a crisp, illustrated 2D vector & `.svg` strategy-action game inspired by the tactile clarity and charm of *Plants vs. Zombies* and *Angry Birds*. Every dragon, mounted knight, monster, egg, resource, settlement, and biome renders through handcrafted scalable `.svg` sprites (`src/game/vectorArt/VectorSprites.tsx`) and 2× high-DPI smooth Canvas 2D vector art (`vectorDragonCanvas.ts` and `vectorArenaEffects.ts`), while preserving 100% of the deep RPG world-building, genetics, and dynastic warfare systems.
+**Dragon Joust 2 : Vector** reimagines Dragon Joust as a crisp, bold **modern arcade vector** & `.svg` strategy-action game with razor-sharp geometric silhouettes, hard-edge two-tone cel shading, high-contrast dark-coat rim lighting, and punchy arena readability. Every dragon, mounted knight, monster, egg, resource, settlement, and biome renders through handcrafted scalable `.svg` sprites (`src/game/vectorArt/VectorSprites.tsx`) and 2× high-DPI smooth Canvas 2D vector art (`vectorDragonCanvas.ts` and `vectorArenaEffects.ts`), while preserving 100% of the deep RPG world-building, genetics, and dynastic warfare systems.
 
 ---
 
@@ -26,18 +26,19 @@
 
 ## Core Features
 
-- **Illustrated Vector & `.svg` Visual Engine:**
-  - Bold comic ink outlines, cel-shaded radial/linear gradients, specular gloss highlights, expressive eyes, and GPU-composited animations across all UI panels and 60fps 2× high-DPI Canvas 2D stages.
+- **Modern Arcade Vector & `.svg` Visual Engine:**
+  - Crisp geometric silhouettes, two-tone hard-edge cel shading, bold comic-arcade ink contours, high-contrast rim-light highlights for dark coats (`Dark`, `Star Void`, `Demon`, `Ghost`), multi-layered wings, and GPU-composited animations across all UI panels and 60fps 2× high-DPI Canvas 2D stages.
+  - Distinct visual identities across all 8 dragon bodies (sculpted Common winged silhouettes + continuous tapered Noble serpentine ribbons with stylized propulsion wakes), all 14 element coats, all 4 head geometries, and full mounted rider gear (4 armors, 7 helmets/crowns, 4 right-hand weapons, and 4 left-hand relics).
   - Warm parchment & gold-crested tactile UI (`.vec-*` design system) with zero pixelation or raster blur at any screen resolution.
 - **Real-Time Aerial Jousting Arena (`2400×1360` 2× High-DPI Vector Canvas):**
-  - **Dual Flight Kinematics:** Classic **Flap-and-Glide** physics for Common winged dragons (`X-C01`–`X-C04`) and **360° Serpentine Loop** path-following (Snake.io-style 14-joint articulated spine) for wingless Noble dragons (`X-N01`–`X-N04`).
+  - **Dual Flight Kinematics:** Classic **Flap-and-Glide** physics for Common winged dragons (`X-C01`–`X-C04`) and **360° Serpentine Loop** path-following (Snake.io-style 14-joint continuous tapered dragon ribbon with pitch-aligned saddle riders) for wingless Noble dragons (`X-N01`–`X-N04`).
   - **Species-Specific Anatomy & Signature Attacks:**
-    - **Drake (`X-C01`):** 2 heavy hind legs + compact armored pinion wings; dive-smashes cracked ledges.
-    - **Dragon (`X-C02`):** 4 grounded legs + broad royal bat wings; balanced all-rounder.
-    - **Wyvern (`X-C03`):** 2 hind legs + wide swept wing-arms + long venomous tail that auto-lashes enemies behind it (`evaluateWyvernStingerAttack`).
-    - **Rampant (`X-C04`):** Rears upright on 2 hind legs with tall heraldic mantle wings; auto-slashes enemies ahead with its front claws (`evaluateRampantClawAttack`).
+    - **Drake (`X-C01`):** Heavy armored wedge torso, 2 thick hind legs, compact armored pinion wings, and spiked club-axe tail; dive-smashes cracked ledges.
+    - **Dragon (`X-C02`):** Classic 4-legged royal quadruped with sculpted chest, broad royal wings, and arrow-spade tail; balanced all-rounder.
+    - **Wyvern (`X-C03`):** Lean raptor fuselage, 2 hind legs, wide swept wing-arms, and a long venomous barbed tail that auto-lashes enemies behind it (`evaluateWyvernStingerAttack`).
+    - **Rampant (`X-C04`):** Rears upright on 2 hind legs with tall heraldic mantle wings; auto-slashes enemies ahead with raised front claws (`evaluateRampantClawAttack`).
   - **Hitbox-Locked Vector Breath Weapons & Left-Hand Elemental Relics:** Wide elemental cones (`Z-01`), screen-wrapping piercing beams (`Z-02`), arcing mortar bombs (`Z-03`), lingering billowing clouds (`Z-04`), ward shields (`LH-01`), 3 orbiting orbs (`LH-02`), vertical sky-to-floor staff pillars (`LH-03`), and screen-wrapping javelins (`LH-04`).
-  - **Active Right-Hand Weapons:** Sky-Lance (`WP-01`), auto-aiming ballistic **Warbow (`WP-02`)** whose arrows arc under gravity and biome crosswinds, 360°-spinning boomerang **Warhammer (`WP-03`)**, and rapid-parry **Twin Sabres (`WP-04`)**.
+  - **Active Right-Hand Weapons:** Tournament Sky-Lance (`WP-01`), auto-aiming ballistic **Warbow (`WP-02`)** whose arrows arc under gravity and biome crosswinds, 360°-spinning boomerang **Warhammer (`WP-03`)**, and sweeping **Broadsword (`WP-04`)**.
 - **Biological Stomach-Cargo Logistics & Interactive Arena Pickups:**
   - Instant single-button gulp (`[E]` / `[S]` / `[ArrowDown]`) swallows Floating Crowns, Dragon Eggs, Defending Royals, Magic Gems, Live Wool Sheep, Roast Lamb, Metals, Intact Dragon Bones, or stunned Monster Eggs directly into your dragon's stomach capacity.
   - **Jettisoned Gem Energy Novas (`[Q]`):** Swallowing a Magic Gem (`GEM-01`–`GEM-08`) and dropping it mid-joust arms an elemental **Energy Nova** that detonates on impact or fuse expiry.
@@ -155,7 +156,7 @@ All **129 `.svg` sprites** below are generated directly from `src/game/vectorArt
 | `X-N01` East (Asian Lung) | `X-N02` South (Sea Dragon) | `X-N03` West (Feathered Serpent) | `X-N04` North (Thick Linnorm) |
 |---|---|---|---|
 | ![X-N01 East Lung](docs/sprites/body-X-N01.svg) | ![X-N02 South Sea Dragon](docs/sprites/body-X-N02.svg) | ![X-N03 West Feathered Serpent](docs/sprites/body-X-N03.svg) | ![X-N04 North Thick Linnorm](docs/sprites/body-X-N04.svg) |
-| Tightest 360° loop turn radius · dorsal spines & forelegs | Low dive drag · aquatic fins & high stomach capacity | Highest loop top speed · rapid Focus generation | Heaviest Noble hauler · thick coils smash cracked ledges |
+| Tightest 360° loop turn radius · whiskers, mane tufts & 4 clawed legs | Low dive drag · dorsal sail-fin webbing, paddle flippers & crescent tail fluke | Highest loop top speed · Quetzalcoatl feather-fan collar & geometric tail plume | Heaviest Noble hauler · thick armored scutes, heavy forelegs & tail-axe blade |
 
 ### 3. Axis Y — All 14 Dragon Element, Material & Planar Lineages (`Y-C01`–`Y-P02`)
 
@@ -321,8 +322,8 @@ npm install
 | `npm run dev` | Starts the Vite development server on `http://localhost:3000`. |
 | `npm run build` | Builds the production bundle into `dist/`. |
 | `npm run lint` | Runs strict TypeScript type-checking (`tsc --noEmit`). |
-| `npx tsx --test src/game/rules.test.ts` | Executes the automated RPG invariant & vector engine unit test suite. |
-| `npx tsx src/game/vectorArt/exportVectorSprites.tsx` | Re-exports all 129 standalone `.svg` sprites into `docs/sprites/`. |
+| `npm test` | Executes the automated RPG invariant & vector engine unit test suite (`tsx --test src/game/rules.test.ts`). |
+| `npm run export:sprites` | Re-exports all 129 standalone `.svg` sprites from `VectorSprites.tsx` into `docs/sprites/`. |
 
 ---
 
